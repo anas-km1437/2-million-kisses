@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2,000,000 💖</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0d0b14;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent: #f472b6;
+            --gold: #fbbf24;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.12) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px 15px;
+            overflow-x: hidden;
+        }
+
+        /* قلوب ناعمة تطفو في الخلفية */
+        .bg-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.2rem;
+            opacity: 0.15;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            50% { opacity: 0.2; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* الهيدر العلوي الأنيق */
+        .header {
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            max-width: 680px;
+            margin: 0 auto 30px auto;
+            background: rgba(18, 15, 28, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(to left, #f472b6, #e879f9, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .counter-badge {
+            background: rgba(244, 114, 182, 0.1);
+            color: #fbcfe8;
+            border: 1px solid rgba(244, 114, 182, 0.25);
+            padding: 6px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .jump-box {
+            display: flex;
+            gap: 6px;
+        }
+
+        .jump-box input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 12px;
+            width: 150px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .jump-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .jump-box button {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .jump-box button:hover {
+            opacity: 0.9;
+        }
+        .jump-box button:active {
+            transform: scale(0.96);
+        }
+
+        /* قائمة البطاقات */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .kiss-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .kiss-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(244, 114, 182, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .kiss-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.98rem;
+            color: #f1f5f9;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+
+        .deco-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .kiss-num {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 10px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* تمييز الأرقام المميزة (مثل الألف والمليون) */
+        .kiss-card.milestone {
+            background: linear-gradient(90deg, rgba(244, 114, 182, 0.12), rgba(139, 92, 246, 0.12));
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+        .kiss-card.milestone .kiss-num {
+            color: var(--gold);
+            background: rgba(251, 191, 36, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <div class="header">
+        <h1>✨ 2,000,000 بوسة مخصوصة لك ✨</h1>
+        <div class="stats-bar">
+            <div class="counter-badge" id="status">0 / 2,000,000</div>
+            <div class="jump-box">
+                <input type="number" id="jumpInput" min="1" max="2000000" placeholder="اكتب رقم للانتقال...">
+                <button onclick="jumpToNumber()">انتقال</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="list"></div>
+
+    <script>
+        const MAX_COUNT = 2000000;
+        const BATCH_SIZE = 40;
+        let currentCount = 0;
+
+        const word = "اااااااااااااااااااااممممممممممممممممممممممووووووووووووووووووااااااااااااااااااااااااااااااااااااححححححححححححححححححححح";
+        const pairs = [
+            ["🌸", "💖"],
+            ["✨", "🌹"],
+            ["🌷", "💕"],
+            ["🦋", "💓"],
+            ["🌺", "🤍"]
+        ];
+
+        const listEl = document.getElementById("list");
+        const statusEl = document.getElementById("status");
+
+        // إنشاء قلوب خفيفة تتحرك في الخلفية
+        function createBgHearts() {
+            const container = document.getElementById("bgHearts");
+            const symbols = ["🤍", "🌸", "✨", "💖"];
+            for (let i = 0; i < 15; i++) {
+                const el = document.createElement("div");
+                el.className = "floating-heart";
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = Math.random() * 100 + "%";
+                el.style.animationDuration = (12 + Math.random() * 15) + "s";
+                el.style.animationDelay = (Math.random() * 10) + "s";
+                container.appendChild(el);
+            }
+        }
+
+        function renderBatch(startFrom = currentCount + 1) {
+            if (startFrom > MAX_COUNT) return;
+            
+            const fragment = document.createDocumentFragment();
+            const end = Math.min(startFrom + BATCH_SIZE - 1, MAX_COUNT);
+
+            for (let i = startFrom; i <= end; i++) {
+                const [leftDeco, rightDeco] = pairs[i % pairs.length];
+                const isMilestone = (i === 1 || i % 1000 === 0 || i === MAX_COUNT);
+                
+                const card = document.createElement("div");
+                card.className = isMilestone ? "kiss-card milestone" : "kiss-card";
+                card.innerHTML = `
+                    <div class="kiss-content">
+                        <span class="deco-icon">${leftDeco}</span>
+                        <span>${word}</span>
+                        <span class="deco-icon">${rightDeco}</span>
+                    </div>
+                    <span class="kiss-num">#${i.toLocaleString()}</span>
+                `;
+                fragment.appendChild(card);
+            }
+
+            listEl.appendChild(fragment);
+            currentCount = end;
+            statusEl.textContent = `وصلنا: ${currentCount.toLocaleString()} / 2,000,000`;
+        }
+
+        function jumpToNumber() {
+            const val = parseInt(document.getElementById("jumpInput").value);
+            if (!val || val < 1 || val > MAX_COUNT) {
+                alert("اكتبي رقم بين 1 و 2,000,000ياا ورعتيييي");
+                return;
+            }
+            listEl.innerHTML = "";
+            currentCount = val - 1;
+            renderBatch(val);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener("scroll", () => {
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 400) {
+                renderBatch();
+            }
+        });
+
+        createBgHearts();
+        renderBatch(1);
+    </script>
+</body>
+</html>
